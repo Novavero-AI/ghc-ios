@@ -232,8 +232,8 @@ take the script from the 9.8.4-era tags.
 One standing gap, pre-existing rather than new: GHC's two Apple-linker-warning
 suppressors (`-Wl,-no_warn_duplicate_libraries`, `-Wl,-no_fixup_chains`) are
 gated on `case $target in *-darwin)`, which `aarch64-apple-ios` does not match,
-so the cross-compiler's linker opts get neither. Phase 7 records that nova-kit's
-device link bypasses the cross GHC's link path entirely, which would hide it.
+so the cross-compiler's linker opts get neither. Phase 7 records that a device
+link through `xcrun clang` bypasses the cross GHC's link path entirely, which would hide it.
 Whether it produces real noise downstream is unverified.
 
 #### The versionless LLVM triple, and clang's iOS 7 default
@@ -300,7 +300,6 @@ default triple.
 The floor itself is now a single `IOS_MIN` job variable that every
 consumer derives `arm64-apple-ios${IOS_MIN}` from. It had been spelled as
 a literal in nine places, which is how a floor bump silently half-lands.
-nova-kit mirrors the same name in its `ci.yml`.
 
 The real fix belongs upstream and is tracked in #3. `GHC_CONVERT_OS`
 already accepts a versioned `darwin*` - its own comment reads "e.g.
@@ -373,9 +372,9 @@ headers. clang treats a sysroot mismatch as a warning, not an error, so
 it would have been silent.
 
 The artifact now ships an `ios-cxx` wrapper next to `ios-cc` and points
-the key at it. Scope was never nova-kit's own shell - the C, assembler,
-Obj-C and link paths all route through `pgm_c` and were already
-redirected - but the toolchain is published, and shipping a
+the key at it. The C, assembler, Obj-C and link paths were never
+affected, since they all route through `pgm_c` and were already
+redirected, but the toolchain is published, and shipping a
 self-contradictory settings file is not something to leave for a consumer
 to discover.
 

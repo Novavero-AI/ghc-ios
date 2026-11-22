@@ -14,7 +14,7 @@
 
 Dispatch the workflow and it takes GHC 9.14.1 from source tarball to a packaged `aarch64-apple-ios-ghc` that compiles Haskell to native ARM64 static libraries.
 
-Full write-up: [Haskell on your iPhone](https://novavero.ai/blog/haskell-on-your-iphone). Every failure on the way: [`cross-compiler/iteration-log.md`](cross-compiler/iteration-log.md). The port to GHC 9.14.1: [`cross-compiler/porting-9.14.md`](cross-compiler/porting-9.14.md).
+Every failure on the way: [`cross-compiler/iteration-log.md`](cross-compiler/iteration-log.md). The port to GHC 9.14.1: [`cross-compiler/porting-9.14.md`](cross-compiler/porting-9.14.md).
 
 ## Contents
 

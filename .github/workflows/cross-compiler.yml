@@ -29,8 +29,8 @@ jobs:
       # settings normalisation, and every assertion. GHC has no concept
       # of an Apple deployment target, so this value is the whole of our
       # convention for one - spelling it nine times as a literal is how
-      # a floor bump silently half-lands. nova-kit mirrors the same floor
-      # in its ci.yml IOS_MIN and its nova-kit.toml ios.min-version.
+      # a floor bump silently half-lands. A consumer of the toolchain sets
+      # the same floor for its own build.
       IOS_MIN: '15.0'
 
     steps:

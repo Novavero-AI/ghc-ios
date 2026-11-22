@@ -17,7 +17,7 @@ marked as a correction - see v42.
 No prior GHC iOS cross-compiler published its failures. This log is that
 record: the original bootstrap iterations (v1-v37), then the maintenance
 entries that keep the build green on newer Xcode images (v38+). v1-v37
-were run out of nova-kit's private tree, where this work originally
+were run in a private repository, where this work originally
 lived; from v38 onward every run is in
 this repo's public Actions history, and the whole thing is reproducible
 by dispatching the workflow. Release tags continue this numbering, but
@@ -217,7 +217,7 @@ Discovered during a downstream `cabal build` of a consumer app. Every host link 
 
 **Why CI doesn't see this in artifacts:** the iOS cross compiler's rts conf at `~/ghc-ios/lib/aarch64-apple-ios-ghc-9.8.4/lib/package.conf.d/rts-1.0.2.conf` is verified clean - none of the darwin block is present. Cabal evaluates `os(darwin)` against the **target** OS, not the host, so when configured for `aarch64-apple-ios` it sees `os(ios)` and omits the entire darwin section at build time. Only the host GHCup-installed darwin GHC ships the redundant flag.
 
-**Why nova-kit's own iOS link path doesn't trip it either:** `nova-kit build ios` produces `libHaskellApp.a` via `aarch64-apple-ios-ghc -staticlib` (no link step) and then links the binary via `xcrun clang` directly from `cli/NovaKit/CLI/Build.hs:linkBinary`. The iOS GHC's rts conf is never consulted during the link.
+**Why an app build that links with clang doesn't trip it either:** an app that builds its Haskell as a static library with `aarch64-apple-ios-ghc -staticlib` (no link step) and links the binary with `xcrun clang` never consults the iOS GHC's rts conf.
 
 **Fix:** `cross-compiler/host-fix-rts-darwin.sh` - idempotent host-side post-install script. Removes the redundant flag from the GHCup-installed `rts-*.conf` and runs `ghc-pkg --global recache`. Re-run after every `ghcup install ghc`. Lives at the cross-compiler root rather than inside `patches/` because the two have different lifecycles: source-tree `.patch` files are applied during cross-compiler bootstrap in CI, while this script runs locally on each developer machine after a fresh GHCup install.
 
